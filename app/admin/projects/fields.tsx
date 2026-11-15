@@ -2,6 +2,7 @@
 
 import { useRef, useState, type ReactNode } from "react";
 import type { Item, Line, Media, Rich } from "@/lib/cases";
+import { directVideoUrl } from "@/lib/media-url";
 import { signUploadAction } from "./actions";
 
 /* ---------- Прості поля -------------------------------------------------- */
@@ -239,6 +240,15 @@ export function ItemsField({ label, value, onChange, noun = "Пункт" }: { la
 
 type Uploaded = { url: string; kind: "image" | "video"; width?: number; height?: number };
 
+const mb = (bytes: string) => `${Math.round(Number(bytes) / 1048576)} МБ`;
+
+/** Зрозуміле пояснення найчастішої відмови Cloudinary — завеликого файлу (ліміт залежить від тарифу). */
+function uploadError(message: string | undefined, status: number) {
+  const big = message?.match(/File size too large\. Got (\d+)\. Maximum is (\d+)/i);
+  if (big) return `Файл завеликий: ${mb(big[1])}, а тариф Cloudinary дозволяє до ${mb(big[2])}. Стисніть відео й спробуйте ще раз.`;
+  return message ?? `Помилка завантаження (${status})`;
+}
+
 function upload(file: File, onProgress: (p: number) => void): Promise<Uploaded> {
   return signUploadAction().then((t) => {
     if (!t.ok) throw new Error(t.error);
@@ -256,7 +266,7 @@ function upload(file: File, onProgress: (p: number) => void): Promise<Uploaded> 
         const res = JSON.parse(xhr.responseText || "{}");
         if (xhr.status >= 200 && xhr.status < 300 && res.secure_url) {
           resolve({ url: res.secure_url, kind: res.resource_type === "video" ? "video" : "image", width: res.width, height: res.height });
-        } else reject(new Error(res.error?.message ?? `Помилка завантаження (${xhr.status})`));
+        } else reject(new Error(uploadError(res.error?.message, xhr.status)));
       };
       xhr.onerror = () => reject(new Error("Немає зʼєднання з Cloudinary"));
       xhr.send(fd);
@@ -287,7 +297,7 @@ export function UploadButton({ accept, label = "Завантажити файл"
             .finally(() => setProgress(null));
         }}
       />
-      <button type="button" className="admin-remove-item" disabled={progress !== null} onClick={() => input.current?.click()}>
+      <button type="button" className="pe-upload__btn" disabled={progress !== null} onClick={() => input.current?.click()}>
         {progress !== null ? `Завантаження… ${progress}%` : label}
       </button>
       {error && <em>{error}</em>}
@@ -385,7 +395,13 @@ export function MediaField({ label, value, onChange, hint }: { label: string; va
           {m.type === "video" && (
             <>
               <UploadButton accept="video/*" label="Завантажити відео" onDone={uploaded} />
-              <Field label="Посилання на відео (mp4 / webm)" value={src} onChange={(v) => onChange({ ...m, src: v })} placeholder="https://…" />
+              <Field
+                label="Посилання на відео (mp4 / webm)"
+                hint="Посилання на плеєр Cloudinary (player.cloudinary.com) автоматично стане прямим mp4"
+                value={src}
+                onChange={(v) => onChange({ ...m, src: directVideoUrl(v) })}
+                placeholder="https://…"
+              />
               <Field label="Постер — необов'язково" hint="Для відео з Cloudinary постер береться з першого кадру автоматично" value={m.poster ?? ""} onChange={(v) => onChange({ ...m, poster: v || undefined })} />
               <Field label="Опис відео для доступності" value={m.alt ?? ""} onChange={(v) => onChange({ ...m, alt: v || undefined })} />
             </>

@@ -58,6 +58,9 @@
 .pe-preview { display: grid; place-items: center; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid #252727; border-radius: 0.6rem; background: #080909 radial-gradient(#1f1f1f 1px, transparent 1.2px) 0 0 / 1.2rem 1.2rem; color: #777b79; font-size: 1.1rem; text-align: center; }
 .pe-preview img, .pe-preview video { width: 100%; height: 100%; object-fit: cover; }
 .pe-upload { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; }
+/* Свій клас, а не admin-remove-item: той у картках модулів позиціонується абсолютно й налазить на ↑ ↓ ✕ */
+.pe-upload__btn { padding: 0.8rem 1.2rem; border: 1px solid #373b39; border-radius: 99rem; color: #c5c7c3; font-size: 1.1rem; }
+.pe-upload__btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .pe-upload em { color: #ff9c90; font-size: 1.1rem; font-style: normal; }
 
 @media (max-width: 1023px) {

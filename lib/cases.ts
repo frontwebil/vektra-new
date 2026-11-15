@@ -376,7 +376,7 @@ export const CASE_TEMPLATE: CaseStudy = {
  * Скільки символів відгуку показувати до кнопки «Читати повний відгук».
  * Довший відгук обрізається по слову й отримує кнопку, коротший показується повністю.
  */
-export const REVIEW_PREVIEW_CHARS = 400;
+export const REVIEW_PREVIEW_CHARS = 200;
 
 /** Короткий кейс із карточки проєкту, поки повний CaseStudy не заповнений. */
 export function brief(p: Project): CaseView {

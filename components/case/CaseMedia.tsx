@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { Illustration } from "@/components/Illustration";
 import type { Media } from "@/lib/cases";
+import { directVideoUrl } from "@/lib/media-url";
 import { CaseVideo } from "./CaseVideo";
 
 type Props = { m: Media; className?: string; priority?: boolean; sizes?: string };
@@ -9,15 +10,20 @@ type Props = { m: Media; className?: string; priority?: boolean; sizes?: string 
 /** Для відео з Cloudinary постер береться з першого кадру, якщо свій не задано. */
 function posterOf(src: Extract<Media, { type: "video" }>["src"], poster?: string) {
   if (poster) return poster;
-  const url = typeof src === "string" ? src : src[0]?.src;
+  const url = directVideoUrl(typeof src === "string" ? src : src[0]?.src ?? "");
   if (!url || !/res\.cloudinary\.com\/[^/]+\/video\/upload\//.test(url)) return undefined;
   return url.replace("/video/upload/", "/video/upload/so_0/").replace(/\.[a-z0-9]+(\?.*)?$/i, ".jpg");
 }
 
-/** Відео з Cloudinary завжди віддаємо як mp4: Cloudinary перекодує .mov / .avi, які браузер не відтворить. */
+/**
+ * Відео з Cloudinary завжди віддаємо як mp4: Cloudinary перекодує .mov / .avi, які браузер не відтворить.
+ * Посилання на плеєр Cloudinary замінюється прямим файлом.
+ */
 function playable(src: Extract<Media, { type: "video" }>["src"]) {
-  if (typeof src !== "string" || !/res\.cloudinary\.com\/[^/]+\/video\/upload\//.test(src)) return src;
-  return src.replace(/\.(mov|avi|mkv|m4v|wmv|flv|3gp)(\?.*)?$/i, ".mp4");
+  if (typeof src !== "string") return src;
+  const url = directVideoUrl(src);
+  if (!/res\.cloudinary\.com\/[^/]+\/video\/upload\//.test(url)) return url;
+  return url.replace(/\.(mov|avi|mkv|m4v|wmv|flv|3gp)(\?.*)?$/i, ".mp4");
 }
 
 /**

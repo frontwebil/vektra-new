@@ -1469,6 +1469,9 @@ a:hover > .roll::after {
 .bl-feat__t .ln,
 .cs-next__n .ln {
   white-space: nowrap;
+  /* Від'ємний letter-spacing звужує рядок, і overflow ліній обрізав останню літеру */
+  padding-right: 0.12em;
+  margin-right: -0.12em;
 }
 .pj-cta__h {
   position: absolute;

@@ -243,6 +243,10 @@ export class ParticleField {
   private ptr = { x: 9, y: 9, hover: 0, target: 0 };
   private slow = 0;
   private frames = 0;
+  /** найкращий FPS за сесію, щоб знати частоту екрана */
+  private best = 0;
+  /** скільки вікон поспіль пристрій встигає */
+  private calm = 0;
   private lastScroll = 0;
   private boost = 0;
   private current: IllustrationName;
@@ -416,6 +420,9 @@ export class ParticleField {
     if (should && !this.running) {
       this.running = true;
       this.last = performance.now();
+      // вікно заміру починаємо заново, щоб не змішувати кадри до й після паузи
+      this.frames = 0;
+      this.slow = 0;
       this.lastScroll = window.scrollY;
       this.raf = requestAnimationFrame(this.frame);
     } else if (!should && this.running) {
@@ -451,16 +458,35 @@ export class ParticleField {
     this.draw();
     // якщо пристрій не встигає, малюємо менше частинок
     if (this.running) {
-      this.frames++;
-      this.slow += raw;
+      // поки форма проявляється, сторінка ще гідратується й вантажить картинки: такі кадри не показові.
+      // Поодинокі довгі кадри (GC, декодування фото) теж не рахуємо, нас цікавить лише стале гальмування
+      if (this.reveal >= 1 && raw < 0.25) {
+        this.frames++;
+        this.slow += raw;
+      }
       if (this.slow >= 1.2) {
-        if (this.frames / this.slow < 34) this.drawCount = Math.max(Math.round(this.count * 0.25), Math.round(this.drawCount * 0.65));
+        this.adapt(this.frames / this.slow);
         this.frames = 0;
         this.slow = 0;
       }
       this.raf = requestAnimationFrame(this.frame);
     }
   };
+
+  private adapt(fps: number) {
+    this.best = Math.max(this.best, Math.min(fps, 120));
+    // поріг відносно частоти, яку пристрій уже показав: екран, обмежений до 30 Гц
+    // (енергозбереження, Low Power Mode), не гальмує, і різати частинки там не треба
+    const lagging = fps < 24 || fps < this.best * 0.6;
+    if (lagging) {
+      this.calm = 0;
+      this.drawCount = Math.max(Math.round(this.count * 0.25), Math.round(this.drawCount * 0.7));
+    } else if (this.drawCount < this.count && fps > this.best * 0.85 && ++this.calm >= 3) {
+      // навантаження минуло: поступово повертаємо щільність
+      this.calm = 0;
+      this.drawCount = Math.min(this.count, Math.round(this.drawCount * 1.2));
+    }
+  }
 
   private draw() {
     const gl = this.gl;
