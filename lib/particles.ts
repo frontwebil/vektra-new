@@ -305,8 +305,28 @@ export class ParticleField {
 
   private particleCount() {
     const area = this.cw * this.ch;
-    const n = Math.min(120000, Math.max(16000, area * 0.11)) * this.o.density;
+    // Щільність тримаємо однаковою на площі, яку форма реально займає на екрані:
+    // cover на вузькому екрані показує лише середину форми (частинок треба більше),
+    // contain на телефоні робить форму смугою посередині (частинок треба менше, інакше вона пересвічена)
+    const def = ILLUSTRATIONS[this.current];
+    const ca = this.cw / this.ch;
+    const ia = def.w / def.h;
+    const k = (this.o.fit === "contain" ? Math.min(1, ca / ia) : Math.max(1, ca / ia)) * this.o.zoom;
+    const wx = (ia * k) / ca; // ширина форми відносно canvas
+    const hy = k; // висота форми відносно canvas
+    const onScreen = Math.min(1, wx) * Math.min(1, hy);
+    const visible = Math.min(1, 1 / wx) * Math.min(1, 1 / hy);
+    const n = Math.min(120000, Math.max(16000, (area * 0.11 * onScreen) / Math.max(visible, 0.25))) * this.o.density;
     return Math.round(n);
+  }
+
+  /** Зміна вписування без перезапуску: телефон ↔ десктоп при повороті чи зміні вікна. */
+  setFit(fit: FieldOptions["fit"], zoom: number) {
+    if (fit === this.o.fit && zoom === this.o.zoom) return;
+    this.o.fit = fit;
+    this.o.zoom = zoom;
+    this.applyView();
+    if (this.ready && !this.running) this.frame(performance.now());
   }
 
   private async load(name: IllustrationName, first: boolean) {
@@ -477,11 +497,13 @@ export class ParticleField {
     this.best = Math.max(this.best, Math.min(fps, 120));
     // поріг відносно частоти, яку пристрій уже показав: екран, обмежений до 30 Гц
     // (енергозбереження, Low Power Mode), не гальмує, і різати частинки там не треба
-    const lagging = fps < 24 || fps < this.best * 0.6;
+    // Пороги обмежені зверху: на 90/120 Гц телефоні 70 fps — плавно, і різати частинки через це не можна,
+    // а відновлення не має чекати 100+ fps, яких телефон під час скролу не покаже
+    const lagging = fps < Math.min(34, this.best * 0.6);
     if (lagging) {
       this.calm = 0;
-      this.drawCount = Math.max(Math.round(this.count * 0.25), Math.round(this.drawCount * 0.7));
-    } else if (this.drawCount < this.count && fps > this.best * 0.85 && ++this.calm >= 3) {
+      this.drawCount = Math.max(Math.round(this.count * 0.4), Math.round(this.drawCount * 0.75));
+    } else if (this.drawCount < this.count && fps >= Math.min(50, this.best * 0.85) && ++this.calm >= 2) {
       // навантаження минуло: поступово повертаємо щільність
       this.calm = 0;
       this.drawCount = Math.min(this.count, Math.round(this.drawCount * 1.2));
