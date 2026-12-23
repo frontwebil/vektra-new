@@ -2,6 +2,7 @@
 
 /* ---------- Каталог ---------- */
 .bl-bar {
+  position: relative;
   display: grid;
   gap: 3.2rem;
   margin-top: 10rem;
@@ -19,11 +20,46 @@
   gap: 2rem;
 }
 .bl-bar__count {
+  transition: opacity 0.25s;
   color: var(--w40);
   font-size: 1.4rem;
   line-height: 1.8rem;
   text-transform: uppercase;
   letter-spacing: -0.02em;
+}
+
+/* Лінія завантаження під вкладками, поки змінюється категорія */
+.bl-bar__load {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.bl-bar__load::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 32%;
+  background: linear-gradient(90deg, transparent, #fff 45%, #fff 55%, transparent);
+  transform: translateX(-110%);
+  opacity: 0;
+}
+.bl-bar.is-busy .bl-bar__load::before {
+  opacity: 1;
+  animation: bl-load 0.9s var(--ease) infinite;
+}
+.bl-bar.is-busy .bl-bar__count {
+  opacity: 0.4;
+}
+@keyframes bl-load {
+  to {
+    transform: translateX(320%);
+  }
 }
 
 /* Категорії: великі текстові вкладки замість «пілюль» */
@@ -81,6 +117,16 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   border-left: 1px solid var(--line2);
+}
+.bl-list__i {
+  display: flex;
+}
+.bl-list__i[hidden] {
+  display: none;
+}
+.bl-list__i > .bl-card {
+  flex: 1;
+  min-width: 0;
 }
 .bl-card {
   position: relative;

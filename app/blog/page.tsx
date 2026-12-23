@@ -4,6 +4,7 @@ import { Illustration } from "@/components/Illustration";
 import { RequestButton } from "@/components/RequestButton";
 import { Lines } from "@/components/sections";
 import { Arrow, Label, Star } from "@/components/ui";
+import { BlogFilter } from "@/components/blog/BlogFilter";
 import { BLOG_CATEGORIES, categoryLabel, formatDate, isCategory, readMinutes, type BlogRecord } from "@/lib/blog-docs";
 import { getPosts } from "@/lib/blog";
 import { pageMeta } from "@/lib/site";
@@ -21,14 +22,6 @@ export const metadata: Metadata = pageMeta({
 
 type Search = { category?: string };
 
-function articlesWord(n: number) {
-  const d = n % 10;
-  const dd = n % 100;
-  if (d === 1 && dd !== 11) return "стаття";
-  if (d >= 2 && d <= 4 && (dd < 12 || dd > 14)) return "статті";
-  return "статей";
-}
-
 export default async function BlogPage({ searchParams }: { searchParams: Promise<Search> }) {
   const { category: raw } = await searchParams;
   const active = isCategory(raw) ? raw : null;
@@ -38,9 +31,14 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
   posts.forEach((p) => counts.set(p.doc.category, (counts.get(p.doc.category) ?? 0) + 1));
   const tabs = BLOG_CATEGORIES.filter((c) => counts.has(c.key));
 
-  // Головна стаття — лише в загальному списку
-  const featured = active ? null : posts.find((p) => p.doc.featured) ?? posts[0] ?? null;
-  const list = active ? posts.filter((p) => p.doc.category === active) : posts.filter((p) => p !== featured);
+  // Головна стаття стоїть над фільтром завжди; у сітці «Усі» її не дублюємо
+  const featured = posts.find((p) => p.doc.featured) ?? posts[0] ?? null;
+  const items = posts.map((p) => ({
+    slug: p.slug,
+    category: p.doc.category,
+    featured: p === featured,
+    node: <Card post={p} />,
+  }));
 
   return (
     <>
@@ -56,39 +54,16 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
         <div className="wrap">
           {featured && <Featured post={featured} />}
 
-          <div className="bl-bar">
-            <div className="bl-bar__head">
-              <Label>(02) / Articles</Label>
-              <span className="bl-bar__count">{(active ? list.length : posts.length)} {articlesWord(active ? list.length : posts.length)}</span>
-            </div>
-            {tabs.length > 1 && (
-              <nav className="bl-tabs" aria-label="Категорії статей">
-                <Link href="/blog" scroll={false} className={`bl-tab ${active ? "" : "is-on"}`} aria-current={active ? undefined : "page"}>
-                  Усі<sup>{posts.length}</sup>
-                </Link>
-                {tabs.map((c) => (
-                  <Link
-                    key={c.key}
-                    href={`/blog?category=${c.key}`}
-                    scroll={false}
-                    className={`bl-tab ${active === c.key ? "is-on" : ""}`}
-                    aria-current={active === c.key ? "page" : undefined}
-                  >
-                    {c.label}<sup>{counts.get(c.key)}</sup>
-                  </Link>
-                ))}
-              </nav>
-            )}
-          </div>
-
-          {list.length > 0 ? (
-            <div className="bl-list">
-              {list.map((p) => <Card key={p.slug} post={p} />)}
-            </div>
-          ) : featured ? null : (
+          {posts.length > 0 ? (
+            <BlogFilter
+              initial={active}
+              total={posts.length}
+              tabs={tabs.map((c) => ({ key: c.key, label: c.label, count: counts.get(c.key) ?? 0 }))}
+              items={items}
+            />
+          ) : (
             <div className="bl-empty">
-              <p>{posts.length ? "У цій категорії статей поки немає." : "Перші статті вже готуються."}</p>
-              {active && <Link className="lnk" href="/blog" scroll={false}>Усі статті <Arrow /></Link>}
+              <p>Перші статті вже готуються.</p>
             </div>
           )}
         </div>
@@ -145,7 +120,7 @@ function Featured({ post }: { post: BlogRecord }) {
 
 function Card({ post }: { post: BlogRecord }) {
   return (
-    <Link className="bl-card" href={`/blog/${post.slug}`} data-r>
+    <Link className="bl-card" href={`/blog/${post.slug}`}>
       <div className="bl-card__v">
         <Visual post={post} className="bl-card__il" density={1} />
       </div>
