@@ -25,13 +25,14 @@ export default async function HomePage() {
         </ul>
         <div className="hh__side">
           <p className="body18" data-r>
-            Поєднуємо стратегію, брендинг, UX/UI дизайн, веброзробку та автоматизацію, <span className="dim">щоб перетворювати бізнес-задачі на цифрові продукти, які залучають клієнтів і підтримують зростання.</span>
+            Створюємо сайти та інтернет-магазини під ключ: від стратегії й UX/UI дизайну до розробки та автоматизації, <span className="dim">щоб бізнес отримував клієнтів і зростав. Lentra CRM для всіх клієнтів — безкоштовно.</span>
           </p>
           <div data-r><RequestButton>Обговорити проєкт</RequestButton></div>
         </div>
-        <h1 className="hh__t" aria-label="Vektra Agency">
-          <span className="hh__w" data-chars><Chars text="Vektra" /><Mark className="hh__m" /></span>
+        <h1 className="hh__t">
+          <span className="hh__w" data-chars><Chars text="Vektra" /><Mark className="hh__m" /></span>{" "}
           <span className="hh__w" data-chars><Chars text="Agency" /></span>
+          <span className="sr-only"> — розробка сайтів та інтернет-магазинів під ключ</span>
         </h1>
       </section>
 

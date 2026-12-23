@@ -15,9 +15,9 @@ function resolveSiteUrl(): string {
 
 export const SITE_URL = resolveSiteUrl();
 export const SITE_NAME = "Vektra";
-export const HOME_TITLE = "Vektra - digital-агенція повного циклу";
+export const HOME_TITLE = "Розробка сайтів та інтернет-магазинів під ключ - Vektra";
 export const SITE_DESCRIPTION =
-  "Поєднуємо стратегію, брендинг, UX/UI дизайн, веброзробку та автоматизацію, щоб перетворювати бізнес-задачі на цифрові продукти.";
+  "Digital-агенція Vektra: розробка сайтів та інтернет-магазинів під ключ. Стратегія, брендинг, UX/UI дизайн, розробка й автоматизація в одній команді.";
 
 /** Шляхи, які пошуковики не мають сканувати чи індексувати. */
 export const PRIVATE_PATHS = ["/admin", "/api"];

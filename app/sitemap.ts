@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { SERVICES } from "@/lib/content";
 import { getPosts } from "@/lib/blog";
 import { getProjects } from "@/lib/projects";
+import { LANDINGS } from "@/lib/landings";
 import { SITE_URL } from "@/lib/site";
 
 // Проєкти й статті публікуються з адмінки, тож карта сайту збирається на кожен запит
@@ -24,6 +25,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     page("/", 1, "weekly"),
     page("/services", 0.9),
     ...SERVICES.map((s) => page(`/services/${s.slug}`, 0.8)),
+    ...LANDINGS.map((l) => page(`/services/${l.slug}`, 0.8)),
     page("/projects", 0.9, "weekly"),
     ...projects.map((p) => page(`/projects/${p.slug}`, 0.7)),
     page("/about", 0.6),

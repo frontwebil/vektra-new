@@ -1689,3 +1689,24 @@ a:hover > .roll::after {
     transition: none;
   }
 }
+
+/* ---------- Перелінковка на вужчі сторінки послуг ------------------------ */
+.rl {
+  padding: 8rem 0;
+}
+.rl__g {
+  display: grid;
+  grid-template-columns: 44.6rem 1fr;
+  align-items: start;
+}
+.rl__list {
+  display: grid;
+  gap: 0;
+}
+.rl__list li {
+  padding: 2.4rem 0;
+  border-bottom: 1px solid var(--w20);
+}
+.rl__list li:first-child {
+  padding-top: 0;
+}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CONTACT, NAV, SERVICES } from "@/lib/content";
+import { LANDINGS } from "@/lib/landings";
 import { RequestButton } from "./RequestButton";
 import { Chars, Mark } from "./ui";
 
@@ -27,7 +28,10 @@ export function Footer() {
             <p className="ft__h">[ Послуги ]</p>
             <div className="ft__list">
               {SERVICES.map((s) => (
-                <Link key={s.slug} href={`/services/${s.slug}`}>{s.name}</Link>
+                <Link key={s.slug} href={`/services/${s.slug}`}>{s.short}</Link>
+              ))}
+              {LANDINGS.map((l) => (
+                <Link key={l.slug} href={`/services/${l.slug}`}>{l.linkLabel}</Link>
               ))}
             </div>
           </div>

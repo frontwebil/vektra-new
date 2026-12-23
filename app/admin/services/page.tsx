@@ -3,7 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { hasAdminSession } from "@/lib/admin-auth";
 import { SERVICES } from "@/lib/content";
-import { defaultServicePage, ensureServicePageTemplates } from "@/lib/service-pages";
+import { defaultServicePage, ensureServicePageTemplates, mergeServiceContent } from "@/lib/service-pages";
 import { logoutAction } from "@/app/admin/actions";
 import { ServiceContentEditor } from "@/app/admin/services/ServiceContentEditor";
 import "../admin.css";
@@ -20,7 +20,7 @@ export default async function AdminServicesPage({ searchParams }: { searchParams
   try {
     const rows = await ensureServicePageTemplates();
     const saved = rows.find((row) => row.slug === selected.slug);
-    if (saved) value = { ...value, ...(saved.content as Partial<typeof value>) };
+    if (saved) value = mergeServiceContent(selected, saved.content as Partial<typeof value>);
   } catch {
     dbError = true;
   }

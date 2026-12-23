@@ -115,7 +115,7 @@
   .bw__c:nth-child(2){margin-top:12rem}
   .bw__c:nth-child(3){margin-top:0}
   .bn{padding:8rem 0}
-  .bn__g{grid-template-columns:1fr;gap:4rem}
+  .bn__g,.rl__g{grid-template-columns:1fr;gap:4rem}
   .bn__list{margin-top:6rem}
   .bn__list li{grid-template-columns:7rem 1fr 1fr;gap:0 2rem}
   .bn__list--2 li{grid-template-columns:7rem 1fr}

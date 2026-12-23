@@ -144,6 +144,9 @@ export function Header() {
                     <a href={CONTACT.whatsapp.href}>{CONTACT.whatsapp.label}</a>
                   </li>
                   <li>
+                    <a href={CONTACT.phone.href}>{CONTACT.phone.label}</a>
+                  </li>
+                  <li>
                     <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
                   </li>
                 </ul>

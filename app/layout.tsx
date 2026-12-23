@@ -35,6 +35,11 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false, email: false, address: false },
 };
 
+// Лише профілі компанії: особисті месенджери в sameAs не додаємо
+const SOCIAL_PROFILES = CONTACT.socials
+  .map((s) => s.href)
+  .filter((href) => /^https?:\/\//.test(href));
+
 const JSON_LD = {
   "@context": "https://schema.org",
   "@graph": [
@@ -45,7 +50,18 @@ const JSON_LD = {
       url: SITE_URL,
       logo: `${SITE_URL}/icon.svg`,
       email: CONTACT.email,
+      telephone: CONTACT.phone.href.replace("tel:", ""),
       description: SITE_DESCRIPTION,
+      areaServed: [{ "@type": "Country", name: "Україна" }, "Worldwide"],
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        telephone: CONTACT.phone.href.replace("tel:", ""),
+        email: CONTACT.email,
+        availableLanguage: ["uk", "en"],
+      },
+      knowsAbout: ["Розробка сайтів", "Розробка інтернет-магазинів", "UX/UI дизайн", "Брендинг", "Автоматизація бізнес-процесів"],
+      ...(SOCIAL_PROFILES.length ? { sameAs: SOCIAL_PROFILES } : {}),
     },
     {
       "@type": "WebSite",
