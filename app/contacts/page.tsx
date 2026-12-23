@@ -16,7 +16,7 @@ export default function ContactsPage() {
   const rows = [
     { k: "Телефон", v: CONTACT.phone.label, href: CONTACT.phone.href },
     { k: "Email", v: CONTACT.email, href: `mailto:${CONTACT.email}` },
-    { k: "Telegram", v: CONTACT.telegram.label, href: CONTACT.telegram.href },
+    { k: "Telegram", v: "Написати в Telegram", href: CONTACT.telegram.href },
     { k: "WhatsApp", v: CONTACT.whatsapp.label, href: CONTACT.whatsapp.href },
     { k: "Instagram", v: "@vektra_agency", href: CONTACT.socials[0].href },
   ];

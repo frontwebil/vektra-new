@@ -138,13 +138,10 @@ export function Header() {
                 <p>[ Ми на зв’язку ]</p>
                 <ul>
                   <li>
-                    <a href={CONTACT.telegram.href}>{CONTACT.telegram.label}</a>
-                  </li>
-                  <li>
-                    <a href={CONTACT.whatsapp.href}>{CONTACT.whatsapp.label}</a>
-                  </li>
-                  <li>
                     <a href={CONTACT.phone.href}>{CONTACT.phone.label}</a>
+                  </li>
+                  <li>
+                    <a href={CONTACT.telegram.href} target="_blank" rel="noopener noreferrer">{CONTACT.telegram.label}</a>
                   </li>
                   <li>
                     <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>

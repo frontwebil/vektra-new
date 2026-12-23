@@ -3,7 +3,7 @@ import type { IllustrationName } from "./illustrations";
 export const CONTACT = {
   email: "vektra.it.agency@gmail.com",
   phone: { label: "+380 50 052 15 71", href: "tel:+380500521571" },
-  telegram: { label: "@iLyhaha1", href: "https://t.me/iLyhaha1" },
+  telegram: { label: "Telegram", href: "https://t.me/iLyhaha1" },
   whatsapp: { label: "+380 50 052 15 71", href: "https://wa.me/380500521571" },
   socials: [{ label: "Instagram", href: "https://www.instagram.com/vektra_agency/" }],
 };
