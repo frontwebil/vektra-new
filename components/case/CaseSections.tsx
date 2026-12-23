@@ -409,6 +409,8 @@ export function CaseInfo({ n, c }: { n: string; c: CaseView }) {
     ["Services", m.services?.join(" / ")],
     ["Year", m.year],
     ["Market", m.market],
+    ["Location", m.location],
+    ["Platform", m.platform],
     ["Team", m.team],
     ["Technology", m.technology],
   ] as const).filter(([, v]) => v);

@@ -1,3 +1,4 @@
+import { count } from "node:console";
 import type { IllustrationName } from "./illustrations";
 
 export const CONTACT = {
@@ -13,7 +14,7 @@ export const CONTACT = {
 
 export const NAV = [
   { href: "/services", label: "Послуги" },
-  { href: "/projects", label: "Проєкти", count: 3 },
+  { href: "/projects", label: "Проєкти", count: true },
   { href: "/about", label: "Про нас" },
   { href: "/blog", label: "Блог" },
   { href: "/contacts", label: "Контакти" },
@@ -569,4 +570,3 @@ export const BRANDING_PRICING = [
     featured: true,
   },
 ];
-

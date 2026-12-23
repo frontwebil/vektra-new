@@ -118,6 +118,7 @@ export function ProjectEditor({ slug: initialSlug, published: initialPublished, 
         </Row>
         <Row>
           <Field label="Platform" value={c.meta.platform ?? ""} onChange={(v) => setCase({ meta: { ...c.meta, platform: v || undefined } })} />
+          <Field label="Location (Project info)" value={c.meta.location ?? ""} onChange={(v) => setCase({ meta: { ...c.meta, location: v || undefined } })} />
           <Field label="Посилання на сайт" value={c.meta.website ?? ""} onChange={(v) => setCase({ meta: { ...c.meta, website: v || undefined } })} />
         </Row>
         <CsvField label="Services" value={c.meta.services} onChange={(v) => setCase({ meta: { ...c.meta, services: v.length ? v : undefined } })} />
