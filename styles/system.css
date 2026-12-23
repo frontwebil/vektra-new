@@ -891,8 +891,8 @@ a:hover .media img {
   text-align: left;
   z-index: 2;
 }
-.pre-line{
-  white-space: pre-line!important;
+.pre-line {
+  white-space: pre-line !important;
 }
 .pj-cta__h .ln:nth-child(2) {
   margin-left: 0;
@@ -1043,7 +1043,7 @@ a:hover .media img {
 }
 .cs-ap__g {
   display: grid;
-  grid-template-columns: 66rem 66rem;
+  grid-template-columns: 50% 50%;
   margin-top: 4rem;
 }
 .cs-ap__vis {
@@ -1101,12 +1101,12 @@ a:hover .media img {
 }
 .cs-sol {
   display: grid;
-  grid-template-columns: 33rem 99rem;
+  grid-template-columns: 25% 75%;
   padding: 8rem 0;
   border-top: 1px solid var(--line);
 }
 .cs-sol--r {
-  grid-template-columns: 99rem 33rem;
+  grid-template-columns: 25% 75%;
 }
 .cs-sol--r .cs-sol__t {
   order: 2;
@@ -1128,7 +1128,7 @@ a:hover .media img {
 }
 .cs-ds {
   display: grid;
-  grid-template-columns: repeat(4, 33rem);
+  grid-template-columns: repeat(4, 25%);
   grid-auto-rows: minmax(23rem, auto);
   margin-top: 8rem;
   border-top: 1px solid var(--line2);
@@ -1263,7 +1263,7 @@ a:hover .media img {
 }
 .cs-next .media {
   position: absolute;
-  left: 72rem;
+  right: 6rem;
   top: 6rem;
   width: 66rem;
   height: 50.4rem;
@@ -1315,7 +1315,8 @@ a:hover .media img {
   gap: 2rem;
   padding: 2rem;
   border: 1px solid var(--line);
-  background: #08080a radial-gradient(#1f1f1f 1px, transparent 1.2px) 0 0 / 1.6rem 1.6rem;
+  background: #08080a radial-gradient(#1f1f1f 1px, transparent 1.2px) 0 0 /
+    1.6rem 1.6rem;
 }
 .cs-m--ph .idx {
   white-space: normal;
@@ -1362,7 +1363,7 @@ a:hover .media img {
 }
 .cs-s--wide .cs-s__t {
   display: grid;
-  grid-template-columns: 33rem 66rem 33rem;
+  grid-template-columns: 25% 50% 25%;
   align-items: end;
   margin-bottom: 4rem;
 }
@@ -1460,7 +1461,7 @@ a:hover .media img {
 /* ---------- Experience: головний екран + зміщені другорядні ---------------- */
 .cs-xp {
   display: grid;
-  grid-template-columns: repeat(4, 33rem);
+  grid-template-columns: repeat(4, 25%);
   row-gap: 10rem;
   align-items: start;
 }
@@ -1504,7 +1505,7 @@ a:hover .media img {
 /* ---------- Technology: функції технологій, а не логотипи ------------------ */
 .cs-tc {
   display: grid;
-  grid-template-columns: 66rem 66rem;
+  grid-template-columns: 50% 50%;
 }
 .cs-tc__l {
   position: sticky;
@@ -1539,7 +1540,7 @@ a:hover .media img {
 /* ---------- Project info: редакційна таблиця ------------------------------ */
 .cs-info {
   display: grid;
-  grid-template-columns: 33rem 99rem;
+  grid-template-columns: 25% 75%;
   padding-top: 4rem;
 }
 .cs-info__l p + p {
@@ -2549,4 +2550,3 @@ a:hover .media img {
   line-height: 3.4rem;
   padding-right: 3rem;
 }
-
