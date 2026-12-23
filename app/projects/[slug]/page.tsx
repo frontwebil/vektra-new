@@ -20,6 +20,9 @@ import { CASE_TEMPLATE, type CaseView } from "@/lib/cases";
 import { getCasePage, projectSlugs } from "@/lib/projects";
 import { pageMeta } from "@/lib/site";
 
+/** Контент редагується в адмінці й зберігається в базі: зміни з’являються на сайті протягом 5 хвилин без нового деплою. */
+export const revalidate = 300;
+
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateStaticParams() {

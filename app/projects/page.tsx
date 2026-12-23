@@ -9,6 +9,9 @@ import { Arrow, Label, Star } from "@/components/ui";
 import { getProjects } from "@/lib/projects";
 import type { Project } from "@/lib/content";
 
+/** Контент редагується в адмінці й зберігається в базі: зміни з’являються на сайті протягом 5 хвилин без нового деплою. */
+export const revalidate = 300;
+
 export const metadata: Metadata = pageMeta({
   title: "Проєкти",
   description: "Кейси Vektra: як стратегія, дизайн і технології вирішують реальні задачі бізнесу.",

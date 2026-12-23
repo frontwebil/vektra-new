@@ -8,6 +8,9 @@ import { Chars, Dots, Mark, Star, TextLink } from "@/components/ui";
 import { APPROACH, STATS } from "@/lib/content";
 import { getProjects } from "@/lib/projects";
 
+/** Контент редагується в адмінці й зберігається в базі: зміни з’являються на сайті протягом 5 хвилин без нового деплою. */
+export const revalidate = 300;
+
 export const metadata: Metadata = pageMeta({ title: HOME_TITLE, description: SITE_DESCRIPTION, path: "/" });
 
 export default async function HomePage() {
