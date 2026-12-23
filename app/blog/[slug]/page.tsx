@@ -7,9 +7,9 @@ import { Banner, Lines } from "@/components/sections";
 import { Crumbs, Label } from "@/components/ui";
 import { ArticleBody } from "@/components/blog/ArticleBody";
 import { Paragraphs } from "@/components/blog/Inline";
-import { categoryLabel, formatDate, isShown, postAuthor, readMinutes } from "@/lib/blog-docs";
+import { categoryLabel, formatDate, isShown, readMinutes } from "@/lib/blog-docs";
 import { getPost, getPosts, relatedPosts } from "@/lib/blog";
-import { pageMeta, SITE_URL } from "@/lib/site";
+import { pageMeta, SITE_NAME, SITE_URL } from "@/lib/site";
 import "@/styles/blog.css";
 
 /** Контент редагується в адмінці й зберігається в базі: зміни з’являються на сайті протягом 5 хвилин без нового деплою. */
@@ -43,7 +43,6 @@ export default async function ArticlePage({ params }: Props) {
   const related = isShown(doc, "related") ? await relatedPosts(slug) : [];
   const category = categoryLabel(doc.category);
   const minutes = readMinutes(doc);
-  const author = postAuthor(doc);
   /** Дата останнього збереження в адмінці, але не раніша за дату публікації. */
   const savedOn = post.updatedAt?.slice(0, 10);
   const modified = savedOn && savedOn > doc.date ? savedOn : doc.date;
@@ -59,14 +58,7 @@ export default async function ArticlePage({ params }: Props) {
     articleSection: category,
     mainEntityOfPage: `${SITE_URL}/blog/${slug}`,
     ...(doc.cover.image ? { image: doc.cover.image } : {}),
-    author: {
-      "@type": "Person",
-      name: author.name,
-      jobTitle: author.role,
-      image: `${SITE_URL}${author.photo}`,
-      url: `${SITE_URL}/about`,
-      worksFor: { "@id": `${SITE_URL}/#organization` },
-    },
+    author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL },
     publisher: { "@id": `${SITE_URL}/#organization` },
   };
 
@@ -88,7 +80,7 @@ export default async function ArticlePage({ params }: Props) {
               )}
               <span>{minutes} min read</span>
               <Link href="/about" rel="author">
-                <b>{author.name}</b>, {author.role}
+                <b>{SITE_NAME}</b>
               </Link>
             </div>
           </div>

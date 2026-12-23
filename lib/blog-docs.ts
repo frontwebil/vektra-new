@@ -8,7 +8,6 @@
  * Модуль без серверних залежностей: його використовують і сайт, і клієнтський редактор.
  */
 import type { IllustrationName } from "./illustrations";
-import { isTeamMember, teamMember, type TeamMember, type TeamMemberId } from "./team";
 
 export type HeadLine = { t: string; dim?: boolean };
 
@@ -39,8 +38,6 @@ export type BlogDoc = {
   /** Вступний абзац на першому екрані. */
   lead: string;
   category: BlogCategoryKey;
-  /** Автор із команди. Не вказано — береться за категорією, див. postAuthor. */
-  author?: TeamMemberId;
   /** Дата публікації, YYYY-MM-DD. */
   date: string;
   /** Головна стаття в каталозі. Якщо не позначено жодну — найсвіжіша. */
@@ -67,18 +64,6 @@ export type BlogCategoryKey = (typeof BLOG_CATEGORIES)[number]["key"];
 
 export const categoryLabel = (key: string) => BLOG_CATEGORIES.find((c) => c.key === key)?.label ?? key;
 export const isCategory = (key: string | undefined): key is BlogCategoryKey => BLOG_CATEGORIES.some((c) => c.key === key);
-
-/** Хто пише на яку тему, якщо автора статті не вибрано в адмінці. */
-const AUTHOR_BY_CATEGORY: Record<BlogCategoryKey, TeamMemberId> = {
-  design: "aryna",
-  branding: "yeva",
-  digital: "tymofii",
-  development: "illia",
-  business: "illia",
-};
-
-export const postAuthor = (doc: BlogDoc): TeamMember =>
-  teamMember(isTeamMember(doc.author) ? doc.author : AUTHOR_BY_CATEGORY[doc.category] ?? "illia");
 
 export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
