@@ -6,6 +6,7 @@ import { RequestButton } from "@/components/RequestButton";
 import { DotMatrix, ExpertiseList } from "@/components/interactive";
 import { Lines, SectionReviews } from "@/components/sections";
 import { Label, Star } from "@/components/ui";
+import { TEAM } from "@/lib/team";
 
 export const metadata: Metadata = pageMeta({
   title: "Про нас",
@@ -65,40 +66,6 @@ const NUMBERS = [
   },
 ];
 
-const TEAM = [
-  {
-    name: "Ілля",
-    area: "BUILD",
-    role: "Full-Stack Developer",
-    description:
-      "Перетворює дизайн на стабільні вебпродукти, поєднуючи frontend, backend, бізнес-логіку та інтеграції в єдину систему.",
-    photo: "/team/1.webp",
-  },
-  {
-    name: "Аріна",
-    area: "EXPERIENCE",
-    role: "UX/UI Designer",
-    description:
-      "Проєктує цифрові продукти навколо логіки користувача й задач бізнесу — від UX до цілісних інтерфейсів і дизайн-систем.",
-    photo: "/team/2.webp",
-  },
-  {
-    name: "Єва",
-    area: "IDENTITY",
-    role: "Graphic Designer",
-    description:
-      "Створює айдентику, графіку та digital-візуали, що формують впізнаваний образ бренду й цілісну візуальну комунікацію.",
-    photo: "/team/4.webp",
-  },
-  {
-    name: "Тимофій",
-    area: "CONNECT",
-    role: "Communication Manager",
-    description:
-      "Координує комунікацію між клієнтом і командою, щоб задачі, рішення та весь процес залишалися зрозумілими на кожному етапі.",
-    photo: "/team/3.webp",
-  },
-] as const;
 
 export default function AboutPage() {
   return (

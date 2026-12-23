@@ -4,6 +4,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { ILLUSTRATIONS, type IllustrationName } from "@/lib/illustrations";
 import {
   BLOG_CATEGORIES,
+  postAuthor,
   linesToText,
   readMinutes,
   textToLines,
@@ -13,6 +14,7 @@ import {
   type HeadLine,
   type OptionalPart,
 } from "@/lib/blog-docs";
+import { TEAM } from "@/lib/team";
 import { savePostAction } from "./actions";
 import { SaveState, SubmitButton } from "../projects/SubmitButton";
 import { Check, Field, ImageField, Row, Select, UploadButton } from "../projects/fields";
@@ -98,6 +100,12 @@ export function BlogEditor({ slug: initialSlug, published: initialPublished, ini
         </label>
         <Row>
           <Select label="Категорія" value={doc.category} options={BLOG_CATEGORIES.map((c) => ({ value: c.key, label: c.label }))} onChange={(category) => set({ category })} />
+          <Select
+            label="Автор"
+            value={postAuthor(doc).id}
+            options={TEAM.map((m) => ({ value: m.id, label: `${m.name}, ${m.role}` }))}
+            onChange={(author) => set({ author })}
+          />
           <label className="admin-editor-field">
             Дата публікації
             <input type="date" value={doc.date} required onChange={(e) => set({ date: e.target.value })} />

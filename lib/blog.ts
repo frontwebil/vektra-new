@@ -27,7 +27,9 @@ export const loadBlogRecords = cache(async (): Promise<{ rows: BlogRecord[]; fro
     }
     const rows = await prisma.blogPost.findMany();
     return {
-      rows: rows.map((r) => ({ slug: r.slug, published: r.published, doc: r.content as unknown as BlogDoc })).sort(byDate),
+      rows: rows
+        .map((r) => ({ slug: r.slug, published: r.published, doc: r.content as unknown as BlogDoc, updatedAt: r.updatedAt.toISOString() }))
+        .sort(byDate),
       fromDb: true,
     };
   } catch (error) {
