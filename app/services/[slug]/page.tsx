@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Illustration } from "@/components/Illustration";
 import { RequestButton } from "@/components/RequestButton";
+import { RelatedLinks } from "@/components/RelatedLinks";
 import {
   Lines,
   PricingCards,
@@ -14,7 +15,7 @@ import {
   SectionHead,
   SectionProcess,
 } from "@/components/sections";
-import { Arrow, Crumbs, Dots, Label, Ln, Star, TextLink } from "@/components/ui";
+import { Arrow, Crumbs, Dots, Label, Ln, Star } from "@/components/ui";
 import { SERVICES, type Project, type Service } from "@/lib/content";
 import { getProjects } from "@/lib/projects";
 import {
@@ -107,25 +108,6 @@ function Hero({
       </h1>
       <div className="bd-hero__crumbs" data-r>
         <Crumbs items={crumbs} />
-      </div>
-    </section>
-  );
-}
-
-/** Перелінковка на вужчі сторінки: тип продукту або ніша. */
-function RelatedLinks({ links }: { links: { href: string; label: string }[] }) {
-  if (!links.length) return null;
-  return (
-    <section className="sec g2 rl">
-      <div className="wrap rl__g">
-        <Label className="rl__l">Також розробляємо</Label>
-        <ul className="rl__list">
-          {links.map((l) => (
-            <li key={l.href} data-r>
-              <TextLink href={l.href}>{l.label}</TextLink>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

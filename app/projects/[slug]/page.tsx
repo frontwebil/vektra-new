@@ -15,8 +15,10 @@ import {
   CaseTechnology,
   CaseTestimonial,
 } from "@/components/case/CaseSections";
+import { RelatedLinks } from "@/components/RelatedLinks";
 import { Crumbs } from "@/components/ui";
 import { CASE_TEMPLATE, type CaseView } from "@/lib/cases";
+import { LANDINGS } from "@/lib/landings";
 import { getCasePage, projectSlugs } from "@/lib/projects";
 import { pageMeta } from "@/lib/site";
 
@@ -71,6 +73,11 @@ export default async function Page({ params }: Props) {
   const { c, index, next } = page;
 
   const body = sections(c);
+  /** Сторінки послуг, де цей кейс показаний як приклад: з кейсу ведемо на них. */
+  const services = LANDINGS.filter((l) => l.data.workSlugs.includes(slug)).map((l) => ({
+    href: `/services/${l.slug}`,
+    label: l.linkLabel,
+  }));
   const num = (i: number) => String(i).padStart(2, "0");
 
   return (
@@ -80,6 +87,7 @@ export default async function Page({ params }: Props) {
       {body.map((render, i) => render(num(i + 1)))}
       {c.testimonial && <CaseTestimonial data={c.testimonial} />}
       <CaseInfo n={num(body.length + 1)} c={c} />
+      <RelatedLinks links={services} label="Розробляємо такі проєкти" />
       {next && <CaseNext p={next} />}
     </>
   );

@@ -43,8 +43,8 @@ export function Footer() {
         <div className="ft__bot">
           <span>© 2026 Vektra Agency. All Rights Reserved.</span>
           <span>
-            <a href="#">Cookies</a>
-            <a href="#">Privacy Policy</a>
+            <Link href="/cookies">Cookies</Link>
+            <Link href="/privacy">Privacy Policy</Link>
           </span>
         </div>
       </div>

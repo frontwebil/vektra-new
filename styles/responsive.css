@@ -461,3 +461,14 @@
   .ab-ex__i{color:#808080}
 }
 
+
+/* Юридичні сторінки */
+@media (max-width:1199px) {
+  .lg { padding: 14rem 0 8rem; }
+  .lg__g { grid-template-columns: 1fr; row-gap: 6rem; padding: 0 3.2rem; }
+  .lg__l { position: static; }
+}
+@media (max-width: 767px) {
+  .lg__g { padding: 0 1.6rem; }
+  .lg__l h1.d100 { font-size: 3.6rem; line-height: 4rem; }
+}

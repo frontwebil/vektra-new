@@ -1710,3 +1710,45 @@ a:hover > .roll::after {
 .rl__list li:first-child {
   padding-top: 0;
 }
+
+/* ---------- Юридичні сторінки (політика конфіденційності, cookies) ------- */
+.lg {
+  padding: 18rem 0 12rem;
+}
+.lg__g {
+  display: grid;
+  grid-template-columns: 44.6rem minmax(0, 76rem);
+  column-gap: 8rem;
+  align-items: start;
+}
+.lg__l {
+  position: sticky;
+  top: 12rem;
+  display: grid;
+  gap: 3.2rem;
+}
+.lg__l h1.d100 {
+  font-size: 4.8rem;
+  line-height: 5.2rem;
+}
+.lg__upd {
+  color: var(--w40);
+}
+.lg__body h2 {
+  font-size: 2.8rem;
+  line-height: 3.2rem;
+  margin: 6.4rem 0 2.4rem;
+}
+.lg__body h2:first-child {
+  margin-top: 0;
+}
+.lg__body a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.lg__body code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.9em;
+  color: #fff;
+}
