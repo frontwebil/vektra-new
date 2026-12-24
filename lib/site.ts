@@ -22,7 +22,8 @@ export const SITE_DESCRIPTION =
 /** Шляхи, які пошуковики не мають сканувати чи індексувати. */
 export const PRIVATE_PATHS = ["/admin", "/api"];
 
-export const DEFAULT_OG_IMAGE = { url: "/illustrations/hero.png", width: 2200, height: 1560, alt: "Vektra" };
+/** Картинка прев’ю посилань у месенджерах і соцмережах. Після заміни дайте файлу нову назву: месенджери кешують за адресою. */
+export const DEFAULT_OG_IMAGE = { url: "/images/og.jpg", width: 1200, height: 630, alt: "Vektra Agency" };
 
 type PageMetaInput = {
   title: string;
