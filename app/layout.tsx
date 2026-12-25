@@ -10,7 +10,13 @@ import { Motion } from "@/components/Motion";
 import { RequestModal } from "@/components/RequestModal";
 import { AnalyticsTracker } from "@/components/AnalyticsTracker";
 import { CONTACT } from "@/lib/content";
-import { DEFAULT_OG_IMAGE, HOME_TITLE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import {
+  DEFAULT_OG_IMAGE,
+  HOME_TITLE,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/site";
 
 // Canonical тут немає навмисно: його задає кожна сторінка, інакше всі вказували б на головну
 export const metadata: Metadata = {
@@ -21,7 +27,13 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
   openGraph: {
     type: "website",
@@ -31,7 +43,12 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     images: [DEFAULT_OG_IMAGE],
   },
-  twitter: { card: "summary_large_image", title: HOME_TITLE, description: SITE_DESCRIPTION, images: [DEFAULT_OG_IMAGE.url] },
+  twitter: {
+    card: "summary_large_image",
+    title: HOME_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE.url],
+  },
   formatDetection: { telephone: false, email: false, address: false },
 };
 
@@ -60,7 +77,13 @@ const JSON_LD = {
         email: CONTACT.email,
         availableLanguage: ["uk", "en"],
       },
-      knowsAbout: ["Розробка сайтів", "Розробка інтернет-магазинів", "UX/UI дизайн", "Брендинг", "Автоматизація бізнес-процесів"],
+      knowsAbout: [
+        "Розробка сайтів",
+        "Розробка інтернет-магазинів",
+        "UX/UI дизайн",
+        "Брендинг",
+        "Автоматизація бізнес-процесів",
+      ],
       ...(SOCIAL_PROFILES.length ? { sameAs: SOCIAL_PROFILES } : {}),
     },
     {
@@ -88,7 +111,16 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="uk" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: BOOT }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }} />
+        <meta
+          name="p:domain_verify"
+          content="2b8b6cb914203f442dcb4012c0743de4"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c"),
+          }}
+        />
       </head>
       <body>
         <div className="page">
